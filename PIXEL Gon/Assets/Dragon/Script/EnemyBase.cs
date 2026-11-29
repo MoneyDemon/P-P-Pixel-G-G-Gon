@@ -9,10 +9,12 @@ public class EnemyBase : MonoBehaviour
     public Tower _towerHealth;
     public EnemyManager _enemyManager;
     public WallHealth _wallHealth;
+    public Expmanager _expmanager;
     [SerializeField] float _speed = 5f;
     private Transform _target;
     private float _targetTimer;
     private const float _targetRefreshRate = 0.25f;
+
     
 
     protected virtual void Start()
@@ -20,7 +22,7 @@ public class EnemyBase : MonoBehaviour
         FindTarget();
         _enemyManager = FindFirstObjectByType<EnemyManager>();
         _towerHealth = FindFirstObjectByType<Tower>();
-
+        _expmanager = FindFirstObjectByType<Expmanager>();
     }
 
     protected virtual void Update()

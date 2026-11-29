@@ -18,8 +18,11 @@ public class KnockBackEnemy : EnemyBase
 
         if (_health <= 0)
         {
-            Destroy(gameObject);
+
             _enemyManager.EnemyDeathCount();
+            _expmanager.GainExp(2);
+            Debug.Log("Death");
+            Destroy(gameObject);
         }
         
     }
