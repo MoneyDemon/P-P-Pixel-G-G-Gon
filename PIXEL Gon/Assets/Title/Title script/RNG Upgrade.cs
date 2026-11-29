@@ -5,36 +5,50 @@ using UnityEngine;
 
 public class RNGUpgrade : MonoBehaviour
 {
-    [SerializeField] private GameObject[] _allUpgradePossible; //4
-    [SerializeField] private Transform[] _appearPosition; // 3
-   
+    [SerializeField] private List<GameObject> _appearPosition;
+    [SerializeField] private Upgrade _upgradeScript;
+    
+
     private void OnEnable()
     {
-        foreach (GameObject upgradePossible in _allUpgradePossible)
+        if(_appearPosition.Count == 3 && _upgradeScript.MaxUpgradeCount == 2)
         {
-            upgradePossible.SetActive(false);
+            _appearPosition.RemoveAt(0);
+            _upgradeScript.MaxUpgradeCount = 0;
         }
-        RandomPickUpgrade();
+        else if(_appearPosition.Count == 2 && _upgradeScript.MaxUpgradeCount == 1)
+        {
+            _appearPosition.RemoveAt(0);
+            _upgradeScript.MaxUpgradeCount = 0;
+        }
+        if( _upgradeScript.AllUpgradePossible.Count > 0)
+        {
+            for (int i = 0; i < _upgradeScript.AllUpgradePossible.Count; i++)
+            {
+                _upgradeScript.AllUpgradePossible[i].SetActive(false);
+            }
+            RandomPickUpgrade();
+        }
     }
     private void RandomPickUpgrade()
     {
-        List<int> _availableUpgrades = new List<int>(); //list of 4 int
-        for (int i = 0; i < _allUpgradePossible.Length; i++)
+        List<int> _availableUpgrades = new List<int>();
+        for (int i = 0; i < _upgradeScript.AllUpgradePossible.Count; i++)
         {
-            _availableUpgrades.Add(i); 
+            _availableUpgrades.Add(i);
         }
-        for(int i = 0; i < 3; i++)
+        for(int i = 0; i < _appearPosition.Count; i++)
         {
-            int _randomIndex = Random.Range(0, _availableUpgrades.Count); //0 1 2 3  if get 0
-            int _selectedUpgradeIndex = _availableUpgrades[_randomIndex];
-            GameObject _selectedUpgrade = _allUpgradePossible[_selectedUpgradeIndex];
-            _availableUpgrades.RemoveAt(_randomIndex); // 1 2 3
+            int _randomIndex = Random.Range(0, _availableUpgrades.Count);
+            int _selectedUpgradeIndex = _availableUpgrades[_randomIndex]; 
+            GameObject _selectedUpgrade = _upgradeScript.AllUpgradePossible[_selectedUpgradeIndex];
+            _availableUpgrades.RemoveAt(_randomIndex);
             SetPositionForSelectedUpgrade(_selectedUpgrade, i);
         }
     }
     private void SetPositionForSelectedUpgrade(GameObject selectedUpgrade,int position)
     {
-        selectedUpgrade.transform.position = _appearPosition[position].position;
+        selectedUpgrade.transform.position = _appearPosition[position].transform.position;
         selectedUpgrade.SetActive(true);
     }
 }

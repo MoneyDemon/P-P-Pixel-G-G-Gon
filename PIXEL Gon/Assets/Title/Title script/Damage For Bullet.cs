@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DMforBullet : MonoBehaviour
+public class DamageForBullet : MonoBehaviour
 {
    public int CurrentDamage = 2;
     private void OnTriggerEnter2D(Collider2D collision)
