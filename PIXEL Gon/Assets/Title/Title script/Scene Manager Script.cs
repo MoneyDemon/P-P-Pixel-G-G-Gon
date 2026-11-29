@@ -4,7 +4,13 @@ using UnityEngine.SceneManagement;
 
 public class SceneManagerScript : MonoBehaviour
 {
-    [SerializeField] public GameObject _pausingMenu;
+    public GameObject _pausingMenu;
+    [SerializeField] private GameObject _gameObjectiveScene;
+    private void Start()
+    {
+        _gameObjectiveScene.SetActive(true);
+        Time.timeScale = 0;
+    }
     public void StartGame()
     {
         SceneManager.LoadScene(1);

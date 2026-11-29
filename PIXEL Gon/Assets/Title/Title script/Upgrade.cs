@@ -5,7 +5,7 @@ using TMPro.EditorUtilities;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class DamageSHOW : MonoBehaviour
+public class Upgrade : MonoBehaviour
 {
     #region get Game object ref
     [SerializeField] private List<GameObject> _turret;
@@ -16,13 +16,32 @@ public class DamageSHOW : MonoBehaviour
     [SerializeField] private BulletSpawner _bulletSpawner;
     [SerializeField] private EclecticFieldManagerScript _eclecticFieldManager;
     [SerializeField] private WallManager _wallManager;
+    [SerializeField] private GameObject _bulletUpgrade;
+    [SerializeField] private GameObject _wallUpgrade;
+    [SerializeField] private GameObject _eclecticFieldUpgrade;
+    [SerializeField] private GameObject _turretUpgrade;
+    [SerializeField] private RNGUpgrade _rngUpgradeScript;
+    public List<GameObject> AllUpgradePossible;
     #endregion
-    
+
     int _currentTurretUpgrade = 0;
     int _maxUpgrade = 2;
     int _maxUpgradeForBullet = 3;
     int _eclecticFieldSetTrue = 0;
-
+    int currentwallupgrade = 0;
+    int currentbulletupgrade = 0;
+    int currenteclecticfieldupgrade = 0;
+    public int MaxUpgradeCount = 0;
+    private void Awake()
+    {
+        AllUpgradePossible = new List<GameObject>
+    {
+        _bulletUpgrade,
+        _wallUpgrade,
+        _eclecticFieldUpgrade,
+        _turretUpgrade
+    };
+    }
     void Update()
     {
         #region Open UI
@@ -36,14 +55,17 @@ public class DamageSHOW : MonoBehaviour
     #region Upgrade Wall Medthod
     public void UpgradeWall()
     {
-        if (_wallManager.CurrentWallUpgrade < _maxUpgrade)
+        if (currentwallupgrade < _maxUpgrade)
         {
-           _wallManager.CurrentWallUpgrade += 1;
+            currentwallupgrade++;
+           _wallManager.CurrentWallUpgrade++;
            _wallManager.WallMaxPlace += 2;
         }
-        else
+        if (currentwallupgrade == _maxUpgrade)
         {
-            Debug.Log("No more upgrade la juf");
+            AllUpgradePossible.Remove(_wallUpgrade);
+            _wallUpgrade.SetActive(false);
+            MaxUpgradeCount++;
         }
         _ui.SetActive(false);
         Time.timeScale = 1;
@@ -52,16 +74,19 @@ public class DamageSHOW : MonoBehaviour
     #region Upgrade Bullets Medthod
     public void UpgradeBullet()
     {
-        if(_bulletSpawner._currentBulletUpgrade < _maxUpgradeForBullet)
+        if(currentbulletupgrade < _maxUpgradeForBullet)
         {
-           _bulletSpawner._currentBulletUpgrade += 1;
+            currentbulletupgrade++;
+            _bulletSpawner._currentBulletUpgrade++;
             _bulletSpawner.speed += 0.3f;
             _bulletSpawner.firingRate -= 0.1f;
             _bulletSpawner.bulletLife -= 0.5f;
         }
-        else
+        if(currentbulletupgrade == _maxUpgradeForBullet)
         {
-            Debug.Log("No more upgrade la juf");
+            AllUpgradePossible.Remove(_bulletUpgrade);
+            _bulletUpgrade.SetActive(false);
+            MaxUpgradeCount++;
         }
         _ui.SetActive(false);
         Time.timeScale = 1;
@@ -71,29 +96,32 @@ public class DamageSHOW : MonoBehaviour
     public void UpgradeElecticField()
     {
         
-        if(_eclecticFieldManager._currentEleticFieldUpgrade <= _maxUpgrade && _eclecticFieldSetTrue >= 1)
+        if(currenteclecticfieldupgrade <= _maxUpgrade && _eclecticFieldSetTrue >= 1)
         {
-            if (_eclecticFieldManager._currentEleticFieldUpgrade < _maxUpgrade)
+            if (currenteclecticfieldupgrade < _maxUpgrade)
             {
-                _eclecticFieldManager._currentEleticFieldUpgrade += 1;
+                currenteclecticfieldupgrade++;
+                _eclecticFieldManager._currentEleticFieldUpgrade++;
             }
             if (_eclecticFieldSetTrue > 1)
             {
-                _eclecticFieldManager._previousIndex += 1;
+                _eclecticFieldManager._previousIndex++;
             }
-            _eclecticFieldSetTrue += 1;
-            _eclecticFieldManager._electicField[_eclecticFieldManager._currentEleticFieldUpgrade].SetActive(true);
+            _eclecticFieldSetTrue++;
+            _eclecticFieldManager._electicField[currenteclecticfieldupgrade].SetActive(true);
             
             
         }
-        else if (_eclecticFieldManager._currentEleticFieldUpgrade == 0 && _eclecticFieldSetTrue == 0)
+        else if (currenteclecticfieldupgrade == 0 && _eclecticFieldSetTrue == 0)
         {
             _eclecticFieldManager._electicField[0].SetActive(true);
-            _eclecticFieldSetTrue += 1;
+            _eclecticFieldSetTrue++;
         }
-        else
+        if (currenteclecticfieldupgrade == _maxUpgrade)
         {
-            Debug.Log("No more upgrade la juf");
+            AllUpgradePossible.Remove(_eclecticFieldUpgrade);
+            _eclecticFieldUpgrade.SetActive(false);
+            MaxUpgradeCount++;
         }
         _ui.SetActive(false);
         Time.timeScale = 1;
@@ -103,7 +131,7 @@ public class DamageSHOW : MonoBehaviour
     public void UpgradeTurret()
     {
 
-        if (_currentTurretUpgrade <= 5)
+        if (_currentTurretUpgrade < 6)
         {
             
             if (GameObject.FindWithTag("Turret") != null)
@@ -115,12 +143,14 @@ public class DamageSHOW : MonoBehaviour
                 }
                
             }
-            GameObject _deployTurret = Instantiate(_turret[_currentTurretUpgrade], _turretSpawner.transform.position, Quaternion.identity);
-            _currentTurretUpgrade += 1;
+            Instantiate(_turret[_currentTurretUpgrade], _turretSpawner.transform.position, Quaternion.identity);
+            _currentTurretUpgrade++;
         }
-        else
+        if (_currentTurretUpgrade == 6)
         {
-            Debug.Log("No more upgrade la juf");
+            AllUpgradePossible.Remove(_turretUpgrade);
+            _turretUpgrade.SetActive(false);
+            MaxUpgradeCount++;
         }
         _ui.SetActive(false);
         Time.timeScale = 1;
