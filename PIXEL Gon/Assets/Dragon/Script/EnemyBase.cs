@@ -5,13 +5,15 @@ public class EnemyBase : MonoBehaviour
 {
     public GameObject _tower;
     public Rigidbody2D _rb;
-    public float _health = 5f;
     public Tower _towerHealth;
     public EnemyManager _enemyManager;
     public WallHealth _wallHealth;
     public Expmanager _expmanager;
-    [SerializeField] float _speed = 5f;
-    private Transform _target;
+    public Transform _target;
+
+    public float _health = 5f;
+    [SerializeField] protected float _speed = 5f;
+
     private float _targetTimer;
     private const float _targetRefreshRate = 0.25f;
 
@@ -35,6 +37,8 @@ public class EnemyBase : MonoBehaviour
             _targetTimer = 0f;
         }
         _wallHealth = FindAnyObjectByType<WallHealth>();
+
+        FaceTarget();
     }
 
     protected virtual void FixedUpdate()
@@ -82,8 +86,20 @@ public class EnemyBase : MonoBehaviour
             _target = _tower.transform;
         }
     }
+    protected void FaceTarget()
+    {
+        if (_target == null) return;
 
-    
+        if (_target.position.x > transform.position.x)
+        {
+            transform.localScale = Vector3.one;
+        }
+        else
+        {
+            transform.localScale = new Vector3(-1, 1, 1);
+        }
+    }
 
-   
+
+
 }

@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject _enemyPrefab;
-    [SerializeField] private Transform _spawnPoint;
-    [SerializeField] private EnemyManager _enemyManager;
+    [SerializeField] GameObject _enemyPrefab;
+    [SerializeField] Transform _spawnPoint;
+    [SerializeField] EnemyManager _enemyManager;
 
     private float _timer = 1f;
 

@@ -8,10 +8,7 @@ public class KnockBackEnemy : EnemyBase
     [SerializeField] float _knockBackDuration = 0.1f;
     [SerializeField] float _damage = 2;
     private bool _isKnockedBack;
-    
-
-
-
+  
     protected override void Update()
     {
         base.Update();
@@ -35,11 +32,11 @@ public class KnockBackEnemy : EnemyBase
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Tower") || collision.gameObject.CompareTag("Wall"))
+        if (collision.gameObject.CompareTag("Tower"))
         {
-            _health--;
+            
             _towerHealth._towerHealth -= _damage;
-            Debug.Log($"Hit {_towerHealth}");
+            Debug.Log($"Hit Tower");
 
             if (!_isKnockedBack)
             {
@@ -50,6 +47,11 @@ public class KnockBackEnemy : EnemyBase
         if (collision.gameObject.CompareTag("Wall"))
         {
             _wallHealth._health -= _damage;
+            if (!_isKnockedBack)
+            {
+                StartCoroutine(KnockBack());
+                Debug.Log($"Hit Wall");
+            }
         }
     }
 
