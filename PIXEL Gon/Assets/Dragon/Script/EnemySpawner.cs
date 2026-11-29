@@ -7,14 +7,17 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] EnemyManager _enemyManager;
 
     private float _timer = 1f;
-   
+
     private void Update()
     {
         _timer -= Time.deltaTime;
-        if(_enemyManager.CanSpawnEnemy && _timer <= 0)
+
+        if (_enemyManager.CanSpawnEnemy && _timer <= 0f)
         {
-            Instantiate(_enemyPrefab, _spawnPoint.position, Quaternion.identity);
-            _enemyManager.RegisterEnemySpawn();
+            Instantiate( _enemyPrefab, _spawnPoint.position, Quaternion.identity);
+
+            _enemyManager.EnemySpawnCount();
+
             _timer = 1f;
         }
     }

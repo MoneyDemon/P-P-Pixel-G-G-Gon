@@ -3,25 +3,28 @@ using UnityEngine;
 
 public class EnemyBase : MonoBehaviour
 {
-    [SerializeField] GameObject _tower;
-    [SerializeField] Rigidbody2D _rb;
+    public GameObject _tower;
+    public Rigidbody2D _rb;
+    public Tower _towerHealth;
+    public EnemyManager _enemyManager;
+    public WallHealth _wallHealth;
+    public Expmanager _expmanager;
+    public Transform _target;
 
-    [SerializeField] float _speed = 5f;
     public float _health = 5f;
-
-    [SerializeField] float _knockBackDistance = 1.5f;
-    [SerializeField] float _knockBackDuration = 0.1f;
-
-    private Transform _target;
-
-    private bool _isKnockedBack;
+    [SerializeField] protected float _speed = 5f;
 
     private float _targetTimer;
     private const float _targetRefreshRate = 0.25f;
 
+    
+
     protected virtual void Start()
     {
         FindTarget();
+        _enemyManager = FindFirstObjectByType<EnemyManager>();
+        _towerHealth = FindFirstObjectByType<Tower>();
+        _expmanager = FindFirstObjectByType<Expmanager>();
     }
 
     protected virtual void Update()
@@ -33,11 +36,14 @@ public class EnemyBase : MonoBehaviour
             FindTarget();
             _targetTimer = 0f;
         }
+        _wallHealth = FindAnyObjectByType<WallHealth>();
+
+        FaceTarget();
     }
 
-    private void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
-        if (_isKnockedBack) return;
+        
         if (_target == null) return;
 
         Vector2 _direction =
@@ -46,7 +52,7 @@ public class EnemyBase : MonoBehaviour
         _rb.linearVelocity = _direction * _speed;
     }
 
-    private void FindTarget()
+    protected virtual void FindTarget()
     {
         
         GameObject[] _walls = GameObject.FindGameObjectsWithTag("Wall");
@@ -80,53 +86,20 @@ public class EnemyBase : MonoBehaviour
             _target = _tower.transform;
         }
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
+    protected void FaceTarget()
     {
-        if (collision.gameObject.CompareTag("Tower") || collision.gameObject.CompareTag("Wall"))
-        {
-            _health--;
+        if (_target == null) return;
 
-            if (!_isKnockedBack)
-            {
-                StartCoroutine(KnockBack());
-            }
+        if (_target.position.x > transform.position.x)
+        {
+            transform.localScale = Vector3.one;
+        }
+        else
+        {
+            transform.localScale = new Vector3(-1, 1, 1);
         }
     }
 
-    private IEnumerator KnockBack()
-    {
-        
-        _isKnockedBack = true;
 
-        _rb.linearVelocity = Vector2.zero;
 
-        Vector2 _startPos = _rb.position;
-
-        Vector2 _direction =
-            (_rb.position - (Vector2)_tower.transform.position).normalized;
-
-        Vector2 _endPos =
-            _startPos + _direction * _knockBackDistance;
-
-        float _elapsed = 0f;
-
-        while (_elapsed < _knockBackDuration)
-        {
-            _rb.MovePosition(
-                Vector2.Lerp(
-                    _startPos,
-                    _endPos,
-                    _elapsed / _knockBackDuration
-                )
-            );
-
-            _elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        _rb.MovePosition(_endPos);
-
-        _isKnockedBack = false;
-    }
 }
