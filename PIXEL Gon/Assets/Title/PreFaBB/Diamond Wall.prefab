@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.13, y: 2.0873, z: 0}
-  m_LocalScale: {x: 5.481811, y: 0.5254566, z: 1}
+  m_LocalScale: {x: 0.323, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -2604557967630011990, guid: 1b197bfead6cc74419f3acb421ce61e2, type: 3}
   m_Color: {r: 0, g: 0.78197354, b: 0.85660374, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -130,7 +130,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 17.619999, y: 1.7708642}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -150,4 +150,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8c0c5cf8597364c8168e8a5e65e065, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallHealth
-  _health: 10
+  _health: 75

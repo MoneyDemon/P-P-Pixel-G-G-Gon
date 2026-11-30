@@ -2236,7 +2236,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.55
+  m_fontSize: 40.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2513,7 +2513,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01d3ef4e22eed7141837f5cff2e30bdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollowPlayer
-  _player: {fileID: 1293934241}
 --- !u!1 &770609912 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5029650791009646358, guid: d16401f836d170a42ac7062afa41c38e, type: 3}
@@ -3450,7 +3449,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1618226881}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1293934241}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d895a5baaa0d83b4c8901a253451fe13, type: 3}
   m_Name: 
@@ -4125,6 +4124,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1345284972573668300, guid: 90ddb671b53172544b572aa77f5bb798, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1345284972573668300, guid: 90ddb671b53172544b572aa77f5bb798, type: 3}
       propertyPath: spawnerType
       value: 0
       objectReference: {fileID: 0}
@@ -4611,6 +4614,10 @@ PrefabInstance:
     - target: {fileID: 5353316677600364904, guid: 2de7574248034214f87df262cb61821c, type: 3}
       propertyPath: m_Name
       value: Eclectic Field Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353316677600364904, guid: 2de7574248034214f87df262cb61821c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

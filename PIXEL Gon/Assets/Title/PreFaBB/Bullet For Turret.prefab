@@ -134,6 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingBulletforTurret
   _speed: 15
+  _bulletLife: 1
 --- !u!70 &5761619481894739731
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

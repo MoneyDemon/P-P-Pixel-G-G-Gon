@@ -28,11 +28,15 @@ public class ChibiAimAtMouse2D : MonoBehaviour
 
         float cameraDistance = Mathf.Abs(aimCamera.transform.position.z - characterVisual.position.z);
         Vector3 screenPosition = new Vector3(mousePosition.x, mousePosition.y, cameraDistance);
+
         Vector3 mouseWorld = aimCamera.ScreenToWorldPoint(screenPosition);
         Vector2 direction = mouseWorld - characterVisual.position;
         if (direction.sqrMagnitude < 0.0001f) return;
-
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        characterVisual.rotation = Quaternion.Euler(0f, 0f, angle + rotationOffset);
+        if(Time.timeScale == 1)
+        {
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            characterVisual.rotation = Quaternion.Euler(0f, 0f, angle + rotationOffset);
+        }
+        
     }
 }

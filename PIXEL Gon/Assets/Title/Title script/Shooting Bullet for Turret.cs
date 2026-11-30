@@ -1,8 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShootingBulletforTurret : MonoBehaviour
 {
     [SerializeField] private float _speed = 15f;
+    [SerializeField] private float _bulletLife = 0.3f;
     private Transform _target;
     Vector3 _direction;
     float _angle;
@@ -20,8 +22,14 @@ public class ShootingBulletforTurret : MonoBehaviour
     }
     private void Update()
     {
+        _bulletLife -= Time.deltaTime;
         transform.position += _direction.normalized * _speed * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, 0f, _angle);
+        
+        if( _bulletLife <= 0f)
+        {
+            Destroy(this.gameObject);
+        }
     }
     public void SetTarget(Transform target)
     {
