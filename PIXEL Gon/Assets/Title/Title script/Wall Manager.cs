@@ -42,6 +42,10 @@ public class WallManager : MonoBehaviour
             _wallPreview[CurrentWallUpgrade].transform.position = _mousePo;
             _wallPreview[CurrentWallUpgrade].transform.rotation = Quaternion.Euler(0, 0, _rotation);
         }
+        else
+        {
+            _wallPreview[CurrentWallUpgrade].SetActive(false);
+        }
         #endregion
         #region M1 to spawn Wall
         if (Input.GetMouseButtonDown(0) && Time.timeScale != 0 && _wallCounting > 0)

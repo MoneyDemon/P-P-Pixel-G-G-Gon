@@ -671,7 +671,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!1 &250237268
@@ -1263,6 +1263,10 @@ PrefabInstance:
       propertyPath: _saveManager
       value: 
       objectReference: {fileID: 932571923}
+    - target: {fileID: 1774915551220044928, guid: 54da58a90330001419c706ae8d8f02b6, type: 3}
+      propertyPath: _towerHealth
+      value: 1e+11
+      objectReference: {fileID: 0}
     - target: {fileID: 1774915551220044928, guid: 54da58a90330001419c706ae8d8f02b6, type: 3}
       propertyPath: _enemyManager
       value: 
@@ -2497,6 +2501,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1269908811099008066, guid: b1bd2327b9e5f97459e32c3ccfe488d7, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     - target: {fileID: 4055855232312156196, guid: b1bd2327b9e5f97459e32c3ccfe488d7, type: 3}
       propertyPath: m_Name
       value: Electic Field3
@@ -2754,7 +2762,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.55
+  m_fontSize: 40.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5169,6 +5177,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3742888884882223647, guid: ccb91c490d9036e4a98938b8086444e9, type: 3}
+      propertyPath: _ui
+      value: 
+      objectReference: {fileID: 703046687}
     - target: {fileID: 4584845452517916676, guid: ccb91c490d9036e4a98938b8086444e9, type: 3}
       propertyPath: m_Pivot.y
       value: 0
@@ -5345,6 +5357,10 @@ PrefabInstance:
     - target: {fileID: 6640754799379611627, guid: 804fff147c88ea24f92eb66689427ba1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180208536063067273, guid: 804fff147c88ea24f92eb66689427ba1, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6796,6 +6812,10 @@ PrefabInstance:
     - target: {fileID: 5059192279722870384, guid: e220c9a9cc0539d4490ab71f16c542ea, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000081367402495225, guid: e220c9a9cc0539d4490ab71f16c542ea, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

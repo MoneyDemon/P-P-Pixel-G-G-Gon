@@ -13,11 +13,13 @@ public class TurretScript : MonoBehaviour
     float _currentTurretCD = 0f;
     float _currentTurretLastFor = 0f;
     int _currentBulletUpgrade = 0;
+    SpriteRenderer _spriteRenderer;
     bool _fired = false;
     private void Awake()
     {
         _currentTurretLastFor = _TurretLastFor;
         _currentTurretCD = _TurretCD;
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
     void Update()
     {
@@ -25,10 +27,12 @@ public class TurretScript : MonoBehaviour
         _currentTurretLastFor -= Time.deltaTime;
         if (_currentTurretLastFor <= 0)
         {
+            _spriteRenderer.color = Color.blue;
             _currentTurretLastFor = 0;
             _currentTurretCD -= Time.deltaTime;
             if (_currentTurretCD <= 0)
             {
+                _spriteRenderer.color = Color.white;
                 _currentTurretLastFor = _TurretLastFor;
                 _currentTurretCD = _TurretCD;
             }

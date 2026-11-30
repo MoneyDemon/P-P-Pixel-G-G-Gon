@@ -20,10 +20,9 @@ public class Upgrade : MonoBehaviour
     [SerializeField] private GameObject _wallUpgrade;
     [SerializeField] private GameObject _eclecticFieldUpgrade;
     [SerializeField] private GameObject _turretUpgrade;
-    [SerializeField] private RNGUpgrade _rngUpgradeScript;
     public List<GameObject> AllUpgradePossible;
     #endregion
-
+    #region create Value
     int _currentTurretUpgrade = 0;
     int _maxUpgrade = 2;
     int _maxUpgradeForBullet = 3;
@@ -32,25 +31,16 @@ public class Upgrade : MonoBehaviour
     int currentbulletupgrade = 0;
     int currenteclecticfieldupgrade = 0;
     public int MaxUpgradeCount = 0;
+    #endregion
     private void Awake()
     {
         AllUpgradePossible = new List<GameObject>
-    {
+      {
         _bulletUpgrade,
         _wallUpgrade,
         _eclecticFieldUpgrade,
         _turretUpgrade
-    };
-    }
-    void Update()
-    {
-        #region Open UI
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-           _ui.SetActive(true);
-            Time.timeScale = 0;
-        }
-        #endregion
+      };
     }
     #region Upgrade Wall Medthod
     public void UpgradeWall()
