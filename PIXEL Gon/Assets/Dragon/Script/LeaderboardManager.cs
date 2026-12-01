@@ -4,22 +4,29 @@ using UnityEngine;
 public class LeaderboardManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text _leaderboardText;
-    [SerializeField] private SaveManager _saveManager;
+    private SaveManager _saveManager;
+
 
     private void Start()
     {
-        SaveData _saveData = _saveManager.LoadGame();
-
-        if (_saveData != null)
+        if (_saveManager == null)
         {
-            _leaderboardText.text = $"Best Player: {_saveData._playerName}\nHighest Wave: {_saveData._highestWave}";
+            _saveManager = FindFirstObjectByType<SaveManager>();
         }
 
-        if (_saveData == null)
+        SaveData saveData = _saveManager.LoadGame();
+
+        if (saveData != null)
+        {
+            _leaderboardText.text =
+                $"Best Player: {saveData._playerName}\nHighest Wave: {saveData._highestWave}";
+        }
+        else
         {
             _leaderboardText.text = "No High Score";
         }
     }
+
 
 
 }

@@ -7,13 +7,14 @@ public class SaveManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+
         _savePath = Application.persistentDataPath + "/SaveData.json";
-        Debug.Log($"Save Path: {_savePath}");
     }
 
     private void Start()
     {
-        SaveGame("Bunt", 100);
+        
     }
     public void SaveGame(string _playerName, int _wave)
     {

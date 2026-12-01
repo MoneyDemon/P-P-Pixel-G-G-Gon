@@ -31,29 +31,26 @@ public class Tower : MonoBehaviour
         }
         if (_towerHealth <= 0)
         {
-            SaveData _saveData = _saveManager.LoadGame();
+            SaveData saveData = _saveManager.LoadGame();
 
-            int _savedWave = 0;
+            int savedWave = 0;
 
-            if (_saveData != null)
+            if (saveData != null)
+                savedWave = saveData._highestWave;
+
+            if (_enemyManager.CurrentWave > savedWave)
             {
-                _savedWave = _saveData._highestWave;
-            }
-
-            if (_enemyManager.CurrentWave > _savedWave)
-            {
-                string _playerName =
+                string playerName =
                     PlayerPrefs.GetString("PlayerName", "Nobody");
 
                 _saveManager.SaveGame(
-                    _playerName,
+                    playerName,
                     _enemyManager.CurrentWave
                 );
             }
 
+            Debug.Log("Loading leaderboard scene...");
             SceneManager.LoadScene(3);
-
-            Destroy(gameObject);
         }
     }
 
