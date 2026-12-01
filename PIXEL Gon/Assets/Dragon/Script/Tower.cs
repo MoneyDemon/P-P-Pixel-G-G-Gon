@@ -10,16 +10,24 @@ public class Tower : MonoBehaviour
     [SerializeField] private TMP_Text _healthText;
     [SerializeField] private EnemyManager _enemyManager;
     [SerializeField] private SaveManager _saveManager;
-
+    [SerializeField] AudioClip _towerSFX;
+    [SerializeField] AudioSource _audioSource;
+    private float _previousHealth;
     private void Start()
     {
         _saveManager = FindFirstObjectByType<SaveManager>();
+        _previousHealth = _towerHealth;
     }
     private void Update()
     {
         _healthSlider.value = _towerHealth / 100;
         _healthText.text = Mathf.CeilToInt(_towerHealth).ToString();
 
+        if (_previousHealth > _towerHealth)
+        {
+            _audioSource.PlayOneShot(_towerSFX);
+            _previousHealth = _towerHealth;
+        }
         if (_towerHealth <= 0)
         {
             SaveData _saveData = _saveManager.LoadGame();
@@ -41,6 +49,8 @@ public class Tower : MonoBehaviour
                     _enemyManager.CurrentWave
                 );
             }
+
+            
 
             Destroy(gameObject);
         }
