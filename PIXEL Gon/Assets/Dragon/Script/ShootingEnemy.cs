@@ -3,24 +3,18 @@ using UnityEngine;
 
 public class ShootingEnemy : EnemyBase
 {
-    [SerializeField] private GameObject _bulletPrefab;
-    [SerializeField] private Transform _firePoint;
+    [SerializeField] GameObject _bulletPrefab;
+    [SerializeField] Transform _firePoint;
 
-    [SerializeField] private float _shootRange = 5f;
-    [SerializeField] private float _fireRate = 1f;
+    [SerializeField] float _shootRange = 5f;
+    [SerializeField] float _fireRate = 1f;
+
+    
+
+    
 
     private float _fireTimer;
-    protected override void Update()
-    {
-        base.Update();
-        if (_health <= 0)
-        {
-            _enemyManager.EnemyDeathCount();
-            _expmanager.GainExp(2);
-            Destroy(gameObject);
-            Debug.Log("Shooting Enemy Down");
-        }
-    }
+    
     protected override void FixedUpdate()
     {
         if (_target == null) return;
@@ -30,6 +24,7 @@ public class ShootingEnemy : EnemyBase
 
         if (_distance <= _shootRange)
         {
+            
             _rb.linearVelocity = Vector2.zero;
 
             _fireTimer += Time.fixedDeltaTime;
@@ -42,6 +37,7 @@ public class ShootingEnemy : EnemyBase
         }
         else
         {
+            _animator.SetBool("isShooting", false);
             Vector2 _direction =
                 (_target.position - transform.position).normalized;
 
@@ -51,6 +47,8 @@ public class ShootingEnemy : EnemyBase
 
     private void Shoot()
     {
+        
+        _animator.SetBool("isShooting", true);
         GameObject _bullet = Instantiate(
             _bulletPrefab,
             _firePoint.position,
