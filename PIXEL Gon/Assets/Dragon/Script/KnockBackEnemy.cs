@@ -26,7 +26,6 @@ public class KnockBackEnemy : EnemyBase
             _health--;
             _animator.SetTrigger("attackTrigger");
             _towerHealth._towerHealth -= _damage;
-            Debug.Log($"Hit Tower");
 
             if (!_isKnockedBack)
             {
@@ -41,7 +40,6 @@ public class KnockBackEnemy : EnemyBase
             if (!_isKnockedBack)
             {
                 StartCoroutine(KnockBack());
-                Debug.Log($"Hit Wall");
             }
         }
     }

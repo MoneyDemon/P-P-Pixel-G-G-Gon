@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Tower : MonoBehaviour
@@ -50,7 +51,7 @@ public class Tower : MonoBehaviour
                 );
             }
 
-            
+            SceneManager.LoadScene(3);
 
             Destroy(gameObject);
         }

@@ -60,8 +60,7 @@ public class EnemyBase : MonoBehaviour
         {
             AudioSource.PlayClipAtPoint(_deathSFX, transform.position);
             _enemyManager.EnemyDeathCount();
-            //_expmanager.GainExp(_expDrop);
-            Debug.Log("Death");
+            _expmanager.GainExp(_expDrop);
             Destroy(gameObject);
         }
     }
