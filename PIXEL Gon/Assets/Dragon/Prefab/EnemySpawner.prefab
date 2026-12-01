@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5549210247013968945
 Transform:
   m_ObjectHideFlags: 0
@@ -46,6 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   _weakEnemy: {fileID: 2046859652371603916, guid: c125d49268698e14998d46958bd7d362, type: 3}
   _shootingEnemy: {fileID: 1766409571419357864, guid: 29472b8ce3f4f8c48979dd6547d5569d, type: 3}
-  _tankEnemy: {fileID: 1766409571419357864, guid: 29472b8ce3f4f8c48979dd6547d5569d, type: 3}
+  _tankEnemy: {fileID: 3545308962969475406, guid: 5f99fdb4fa2d9dc47920ff93bf429855, type: 3}
   _spawnPoint: {fileID: 5549210247013968945}
   _enemyManager: {fileID: 0}
