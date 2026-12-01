@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class EnemyManager : MonoBehaviour
     private int _maxEnemyCount;
     private float _timer = 10f;
 
+    [SerializeField] AudioClip _waveSFX;
+    [SerializeField] AudioSource _audioSource;
     [SerializeField] private TMP_Text _waveCountText;
     [SerializeField] private TMP_Text _aliveEnemyText;
 
@@ -40,6 +43,7 @@ public class EnemyManager : MonoBehaviour
     private void StartNextWave()
     {
         _wave++;
+        _audioSource.PlayOneShot(_waveSFX);
 
         _spawnedEnemyCount = 0;
         _aliveEnemyCount = 0;

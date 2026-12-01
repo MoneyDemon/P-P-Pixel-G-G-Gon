@@ -10,18 +10,28 @@ public class EnemyBase : MonoBehaviour
     public WallHealth _wallHealth;
     public Expmanager _expmanager;
     public Transform _target;
-
+    public Animator _animator;
+    public float _speed = 5f;
+    [SerializeField] SpriteRenderer _spriteRenderer;
     public float _health = 5f;
-    [SerializeField] protected float _speed = 5f;
 
+
+
+    [SerializeField] int _expDrop;
+
+    [SerializeField] AudioClip _deathSFX;
+    
+    private float _previousHealth;
     private float _targetTimer;
     private const float _targetRefreshRate = 0.25f;
 
-    
+
 
     protected virtual void Start()
     {
+        _previousHealth = _health;
         FindTarget();
+        _animator = GetComponent<Animator>();
         _enemyManager = FindFirstObjectByType<EnemyManager>();
         _towerHealth = FindFirstObjectByType<Tower>();
         _expmanager = FindFirstObjectByType<Expmanager>();
@@ -39,11 +49,25 @@ public class EnemyBase : MonoBehaviour
         _wallHealth = FindAnyObjectByType<WallHealth>();
 
         FaceTarget();
+
+        if (_previousHealth > _health)
+        {
+            StartCoroutine(FlashRed());
+            _previousHealth = _health;
+        }
+
+        if (_health <= 0)
+        {
+            AudioSource.PlayClipAtPoint(_deathSFX, transform.position);
+            _enemyManager.EnemyDeathCount();
+            _expmanager.GainExp(_expDrop);
+            Destroy(gameObject);
+        }
     }
 
     protected virtual void FixedUpdate()
     {
-        
+
         if (_target == null) return;
 
         Vector2 _direction =
@@ -54,7 +78,7 @@ public class EnemyBase : MonoBehaviour
 
     protected virtual void FindTarget()
     {
-        
+
         GameObject[] _walls = GameObject.FindGameObjectsWithTag("Wall");
 
         float _towerDistance =
@@ -98,6 +122,16 @@ public class EnemyBase : MonoBehaviour
         {
             transform.localScale = new Vector3(-1, 1, 1);
         }
+    }
+
+
+    public IEnumerator FlashRed()
+    {
+        _spriteRenderer.color = Color.red;
+
+        yield return new WaitForSeconds(0.1f);
+
+        _spriteRenderer.color = Color.white;
     }
 
 

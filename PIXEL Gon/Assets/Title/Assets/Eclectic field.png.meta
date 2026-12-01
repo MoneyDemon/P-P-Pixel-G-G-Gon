@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: b654a2d1c9f67664788c2bb8112ff6ed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1460233664918057276
+    second: Eclectic field_0
+  - first:
+      213: 6178882001393936667
+    second: Eclectic field_1
+  - first:
+      213: -1140195354271010302
+    second: Eclectic field_2
+  - first:
+      213: -1821463063780113035
+    second: Eclectic field_3
+  - first:
+      213: -6325105614923143338
+    second: Eclectic field_4
+  - first:
+      213: -3662979399222698335
+    second: Eclectic field_5
+  - first:
+      213: 5322024633804359507
+    second: Eclectic field_6
+  - first:
+      213: -1888935972839621928
+    second: Eclectic field_7
+  - first:
+      213: -1313166089252142976
+    second: Eclectic field_8
+  - first:
+      213: 8251803438832911821
+    second: Eclectic field_9
+  - first:
+      213: 6306280610483708598
+    second: Eclectic field_10
+  - first:
+      213: -5701048226203767248
+    second: Eclectic field_11
+  - first:
+      213: -6966777686574103259
+    second: Eclectic field_12
+  - first:
+      213: 3433265779455945393
+    second: Eclectic field_13
+  - first:
+      213: 6175771296494987673
+    second: Eclectic field_14
+  - first:
+      213: 5730992041762425457
+    second: Eclectic field_15
+  - first:
+      213: 6109885794946132562
+    second: Eclectic field_16
+  - first:
+      213: -6660363921837330055
+    second: Eclectic field_17
+  - first:
+      213: -8272844854691997485
+    second: Eclectic field_18
+  - first:
+      213: -6197222104816633951
+    second: Eclectic field_19
+  - first:
+      213: 6936359411530799281
+    second: Eclectic field_20
+  - first:
+      213: 1607996735877631341
+    second: Eclectic field_21
+  - first:
+      213: -4664079025372339050
+    second: Eclectic field_22
+  - first:
+      213: 6254185034905415876
+    second: Eclectic field_23
+  - first:
+      213: -4821764845670724132
+    second: Eclectic field_24
+  - first:
+      213: -1763051842965508108
+    second: Eclectic field_25
+  - first:
+      213: 4257331303569845694
+    second: Eclectic field_26
+  - first:
+      213: -5533367141287081522
+    second: Eclectic field_27
+  - first:
+      213: -7036011092001627056
+    second: Eclectic field_28
+  - first:
+      213: 7124176904892491920
+    second: Eclectic field_29
+  - first:
+      213: -1674390974073203959
+    second: Eclectic field_30
+  - first:
+      213: -7940870264789562123
+    second: Eclectic field_31
+  - first:
+      213: -4552810375779704634
+    second: Eclectic field_32
+  - first:
+      213: 3559405163482280451
+    second: Eclectic field_33
+  - first:
+      213: 5602549866501609018
+    second: Eclectic field_34
+  - first:
+      213: 2556753845421242574
+    second: Eclectic field_35
+  - first:
+      213: 3612130404634986118
+    second: Eclectic field_36
+  - first:
+      213: 2608992949135451455
+    second: Eclectic field_37
+  - first:
+      213: 7027694454466286658
+    second: Eclectic field_38
+  - first:
+      213: -5237436934775370414
+    second: Eclectic field_39
+  - first:
+      213: 9086413918973869066
+    second: Eclectic field_40
+  - first:
+      213: 3145610749447171876
+    second: Eclectic field_41
+  - first:
+      213: 4364817527121855887
+    second: Eclectic field_42
+  - first:
+      213: -6193304395204645371
+    second: Eclectic field_43
+  - first:
+      213: -2373381086081048607
+    second: Eclectic field_44
+  - first:
+      213: -6168400876421001498
+    second: Eclectic field_45
+  - first:
+      213: -3497061167159495731
+    second: Eclectic field_46
+  - first:
+      213: -229398125143371709
+    second: Eclectic field_47
+  - first:
+      213: -3950680119347907599
+    second: Eclectic field_48
+  - first:
+      213: -3237585610745091843
+    second: Eclectic field_49
+  - first:
+      213: -4067967591826105836
+    second: Eclectic field_50
+  - first:
+      213: 8183005901771576725
+    second: Eclectic field_51
+  - first:
+      213: 2020897837385840213
+    second: Eclectic field_52
+  - first:
+      213: -1582557449970141428
+    second: Eclectic field_53
+  - first:
+      213: -1050785923589705583
+    second: Eclectic field_54
+  - first:
+      213: -8739071229068563970
+    second: Eclectic field_55
+  - first:
+      213: 518464460917986115
+    second: Eclectic field_56
+  - first:
+      213: 5564605132424801051
+    second: Eclectic field_57
+  - first:
+      213: -6977471026784717453
+    second: Eclectic field_58
+  - first:
+      213: -279245511072598123
+    second: Eclectic field_59
+  - first:
+      213: -7188651466656624092
+    second: Eclectic field_60
+  - first:
+      213: 1870764048769358194
+    second: Eclectic field_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Eclectic field_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31f18618cac34410800000000000000
+      internalID: 1460233664918057276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eclectic field_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19e322717ccfb550800000000000000
+      internalID: 6178882001393936667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eclectic field_2
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2023026cd563d20f0800000000000000
+      internalID: -1140195354271010302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 540f6748ff020924a95617704680e6f7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":724.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Eclectic field_0: 1460233664918057276
+      Eclectic field_1: 6178882001393936667
+      Eclectic field_2: -1140195354271010302
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

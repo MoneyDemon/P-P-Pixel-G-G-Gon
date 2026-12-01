@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class Spiningsping : MonoBehaviour
-{
-   
+public class Spin : MonoBehaviour
+{  
     void Update()
     {
         transform.Rotate(0f, 0f, 100f * Time.deltaTime);

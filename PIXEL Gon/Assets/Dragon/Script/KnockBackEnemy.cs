@@ -7,22 +7,11 @@ public class KnockBackEnemy : EnemyBase
     [SerializeField] float _knockBackDistance = 1.5f;
     [SerializeField] float _knockBackDuration = 0.1f;
     [SerializeField] float _damage = 2;
+
+    
     private bool _isKnockedBack;
   
-    protected override void Update()
-    {
-        base.Update();
-
-        if (_health <= 0)
-        {
-
-            _enemyManager.EnemyDeathCount();
-            _expmanager.GainExp(2);
-            Debug.Log("Death");
-            Destroy(gameObject);
-        }
-        
-    }
+    
 
     protected override void FixedUpdate()
     {
@@ -34,9 +23,9 @@ public class KnockBackEnemy : EnemyBase
     {
         if (collision.gameObject.CompareTag("Tower"))
         {
-            
+            _health--;
+            _animator.SetTrigger("attackTrigger");
             _towerHealth._towerHealth -= _damage;
-            Debug.Log($"Hit Tower");
 
             if (!_isKnockedBack)
             {
@@ -46,18 +35,18 @@ public class KnockBackEnemy : EnemyBase
 
         if (collision.gameObject.CompareTag("Wall"))
         {
+            _animator.SetTrigger("attackTrigger");
             _wallHealth._health -= _damage;
             if (!_isKnockedBack)
             {
                 StartCoroutine(KnockBack());
-                Debug.Log($"Hit Wall");
             }
         }
     }
 
     private IEnumerator KnockBack()
     {
-
+        
         _isKnockedBack = true;
         
         _rb.linearVelocity = Vector2.zero;
@@ -89,5 +78,6 @@ public class KnockBackEnemy : EnemyBase
         _rb.MovePosition(_endPos);
 
         _isKnockedBack = false;
+       
     }
 }

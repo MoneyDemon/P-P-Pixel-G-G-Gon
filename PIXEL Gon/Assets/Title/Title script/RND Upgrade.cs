@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class RNGUpgrade : MonoBehaviour
+public class RNDUpgrade : MonoBehaviour
 {
     [SerializeField] private List<GameObject> _appearPosition;
     [SerializeField] private Upgrade _upgradeScript;

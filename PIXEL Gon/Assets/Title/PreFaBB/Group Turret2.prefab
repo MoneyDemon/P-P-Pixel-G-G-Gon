@@ -42,17 +42,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1131142725242855750}
     m_Modifications:
+    - target: {fileID: 415242442154838875, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_TagString
+      value: Turret
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.213
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.183
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 6865726922090058364, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_Name
       value: Turret2 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.56
+      value: -0.587
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.32792997
+      value: -0.009
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.z
@@ -104,17 +136,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1131142725242855750}
     m_Modifications:
+    - target: {fileID: 415242442154838875, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_TagString
+      value: Turret
+      objectReference: {fileID: 0}
     - target: {fileID: 6865726922090058364, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_Name
       value: Turret2 (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.44
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.19
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.z
@@ -166,17 +202,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1131142725242855750}
     m_Modifications:
+    - target: {fileID: 415242442154838875, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_TagString
+      value: Turret
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.208
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.166
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047515726679859152, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 6865726922090058364, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_Name
       value: Turret2
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.8662801
+      value: 0.403
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.32792997
+      value: 0.006
       objectReference: {fileID: 0}
     - target: {fileID: 8750470005544266046, guid: 9b1edc20daca51c47a22d5cc77a72272, type: 3}
       propertyPath: m_LocalPosition.z

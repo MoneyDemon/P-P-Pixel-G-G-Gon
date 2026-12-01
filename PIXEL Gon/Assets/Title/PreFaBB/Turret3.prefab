@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 6865726922090058364}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.55, y: 0.23082, z: 0}
-  m_LocalScale: {x: 2, y: 0.7, z: 1.9}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 4, y: 4, z: 1.9}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4228762505268264145}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 0.3660378, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: 7693191153193497117, guid: 57273c9f2c5cc3d4f8eedb6c06e1d8ae, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59bbbd6991656a34fb253cdb7c78c859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretScript
-  _detectionRange: 55
+  _detectionRange: 40
   _bullet:
   - {fileID: 4540381475710029726, guid: bc3e9f65d995b0843ba0d0d67a39b8b9, type: 3}
   _fireRate: 0.1
@@ -137,8 +137,8 @@ Transform:
   m_GameObject: {fileID: 8362052556646214684}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.1851223, y: -0.6005186, z: 0.39912346}
-  m_LocalScale: {x: 0.29936388, y: 1.4348806, z: 0.5657976}
+  m_LocalPosition: {x: 0, y: 0, z: 0.39912346}
+  m_LocalScale: {x: 1, y: 1, z: 0.5657976}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8750470005544266046}
@@ -190,8 +190,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -1
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: -1504288560000823040, guid: 7ee4a4b096426dd4e868cd98d10a1a96, type: 3}
+  m_Color: {r: 0.89433956, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
