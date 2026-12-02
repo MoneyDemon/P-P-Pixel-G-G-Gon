@@ -1,26 +1,36 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameObjectiveandPausingMenu : MonoBehaviour
 {
-    [SerializeField] private GameObject _pausingMenu;
-    [SerializeField] private GameObject _gameObjectiveScene;
+    
+    [SerializeField] List<GameObject> _canva = new List<GameObject>();
+    private int _canvaCount = 0;
     private void Start()
     {
-        _gameObjectiveScene.SetActive(true);
+        _canva[_canvaCount].SetActive(true);
+       
         Time.timeScale = 0;
     }
     
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+
+        if (Input.GetKeyDown(KeyCode.Space) && _canvaCount + 1 == _canva.Count)
         {
-            _pausingMenu.SetActive(true);
+            gameObject.SetActive(false);
+            
+            Time.timeScale = 1;
+        }
+        if (Input.GetKeyDown(KeyCode.Space) && _canvaCount == 0)
+        {
+            _canva[_canvaCount].SetActive(false);
+            _canvaCount++;
+            _canva[_canvaCount].SetActive(true);
             Time.timeScale = 0;
         }
+
     }
-    public void Resume()
-    {
-        _pausingMenu.SetActive(false);
-        Time.timeScale = 1;
-    }
+   
 }

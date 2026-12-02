@@ -33,10 +33,24 @@ public class KnockBackEnemy : EnemyBase
             }
         }
 
-        if (collision.gameObject.CompareTag("Wall"))
+        //if (collision.gameObject.CompareTag("Wall"))
+        //{
+        //    _animator.SetTrigger("attackTrigger");
+        //    _wallHealth._health -= _damage;
+        //    if (!_isKnockedBack)
+        //    {
+        //        StartCoroutine(KnockBack());
+        //    }
+        //}
+        WallHealth wallHealth =
+      collision.gameObject.GetComponent<WallHealth>();
+
+        if (wallHealth != null)
         {
+            wallHealth._health -= _damage;
+
             _animator.SetTrigger("attackTrigger");
-            _wallHealth._health -= _damage;
+
             if (!_isKnockedBack)
             {
                 StartCoroutine(KnockBack());

@@ -46,7 +46,7 @@ public class EnemyBase : MonoBehaviour
             FindTarget();
             _targetTimer = 0f;
         }
-        _wallHealth = FindAnyObjectByType<WallHealth>();
+        
 
         FaceTarget();
 
