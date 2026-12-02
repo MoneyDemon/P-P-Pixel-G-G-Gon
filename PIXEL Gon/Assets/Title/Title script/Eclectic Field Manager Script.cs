@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class EclecticFieldManagerScript : MonoBehaviour
 {
-    [SerializeField] public List<GameObject> _electicField;
+    public List<GameObject> _electicField;
+    [SerializeField] private Cooldown _cdDisplayEclecticField;
     float _timer = 0f;
-    float _lastFor = 5f;
+    float _lastFor = 10f;
     public int _currentEleticFieldUpgrade = 0;
     public int _previousIndex = 0;
     void Update()

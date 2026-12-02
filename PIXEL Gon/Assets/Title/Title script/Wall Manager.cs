@@ -8,8 +8,8 @@ public class WallManager : MonoBehaviour
 {
     [SerializeField] private List<GameObject> _wall;
     [SerializeField] private List<GameObject> _wallPreview;
-    [SerializeField] private TMP_Text _displayWallCurrentCount;
-    [SerializeField] private Image _wallIcon;
+    [SerializeField] private Cooldown _cdDisplayWall;
+
     #region About Wall
     public int CurrentWallUpgrade = 0;
     int _wallCounting = 0;
@@ -23,10 +23,6 @@ public class WallManager : MonoBehaviour
     #endregion
     void Update()
     {
-        if (_wallCounting > 0)
-        {
-            _displayWallCurrentCount.text = _wallCounting.ToString();
-        }
         #region Preview wall
         Vector3 _mousePo = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         _mousePo.z = 0;
@@ -52,13 +48,11 @@ public class WallManager : MonoBehaviour
         #region M1 to spawn Wall
         if (Input.GetMouseButtonDown(0) && Time.timeScale != 0 && _wallCounting > 0)
         {
-
             Instantiate(_wall[CurrentWallUpgrade], _mousePo, Quaternion.Euler(0f, 0f, _rotation));
+            _cdDisplayWall.LastFor -= 1f;
             _wallCounting -= 1;
             if (_wallCounting == 0)
             {
-                _displayWallCurrentCount.text = "Wall On CD";
-                _wallIcon.color = Color.grey;
                 StartCoroutine(WaitForSecond(_wallCD));
             }
         }
@@ -76,7 +70,6 @@ public class WallManager : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
         _wallCounting = WallMaxPlace;
-        _wallIcon.color = Color.white;
     }
     #endregion
 }

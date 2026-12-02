@@ -20,6 +20,9 @@ public class Upgrade : MonoBehaviour
     [SerializeField] private GameObject _wallUpgrade;
     [SerializeField] private GameObject _eclecticFieldUpgrade;
     [SerializeField] private GameObject _turretUpgrade;
+    [SerializeField] private Cooldown _cdDisplayEclecticField;
+    [SerializeField] private Cooldown _cdDisplayTurret;
+    [SerializeField] private DisplayPosition _disPo;
     public List<GameObject> AllUpgradePossible;
     #endregion
     #region create Value
@@ -105,6 +108,7 @@ public class Upgrade : MonoBehaviour
         else if (currenteclecticfieldupgrade == 0 && _eclecticFieldSetTrue == 0)
         {
             _eclecticFieldManager._electicField[0].SetActive(true);
+            _disPo.DisplayThis(_cdDisplayEclecticField.gameObject);
             _eclecticFieldSetTrue++;
         }
         if (currenteclecticfieldupgrade == _maxUpgrade)
@@ -123,7 +127,6 @@ public class Upgrade : MonoBehaviour
 
         if (_currentTurretUpgrade < 6)
         {
-            
             if (GameObject.FindWithTag("Turret") != null)
             {
                 GameObject[] _existingTurret = GameObject.FindGameObjectsWithTag("Turret");
@@ -131,9 +134,14 @@ public class Upgrade : MonoBehaviour
                 {
                     Destroy(_turret);
                 }
-               
             }
             Instantiate(_turret[_currentTurretUpgrade], _turretSpawner.transform.position, Quaternion.identity);
+            _cdDisplayTurret.LastFor = 10f;
+            _cdDisplayTurret.CDCheck = 0;
+            if( _currentTurretUpgrade == 0)
+            {
+                _disPo.DisplayThis(_cdDisplayTurret.gameObject);
+            }
             _currentTurretUpgrade++;
         }
         if (_currentTurretUpgrade == 6)
